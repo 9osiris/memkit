@@ -37,6 +37,14 @@ batch mode runs a command file non-interactively:
 python -m memkit --batch hunt.mk
 ```
 
+you can also attach by name instead of pid (`--name game.exe`, must match
+exactly one process), or attach later inside the cli with `attach pid <pid>`
+/ `attach name <name>`. strings have their own commands: `readstr <addr>
+[maxlen]` reads a null-terminated string, `writestr <addr> <text>` writes
+one. `pointer <base> <off...>` resolves a pointer chain and prints the
+final address, and `freezes` / `watches` list what is currently frozen or
+watched (stop them with `unfreeze <id>` / `unwatch <id>`).
+
 ## what is here
 
 - value scans: multi-pass exact/changed/increased/decreased scans over every
